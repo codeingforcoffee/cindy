@@ -15,7 +15,7 @@ import { describe, expect, it } from 'vitest';
 const newMakerDraftRouteSource = readFileSync(
   resolve(__dirname, '..', 'features', 'cc-agent', 'NewMakerDraftRoute.tsx'),
   'utf8',
-);
+).replace(/\r\n/g, '\n');
 
 const worktreeChipsSource = readFileSync(
   resolve(__dirname, '..', 'components', 'new-chat', 'WorktreeChipsRow.tsx'),

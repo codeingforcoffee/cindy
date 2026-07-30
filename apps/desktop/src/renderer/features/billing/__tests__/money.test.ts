@@ -5,13 +5,18 @@ import { describe, expect, it } from 'vitest';
 import { formatBillingAmount, formatBillingMinorAmount } from '../money';
 
 const usd = (value: number) =>
-  new Intl.NumberFormat(undefined, { style: 'currency', currency: 'USD' }).format(value);
+  new Intl.NumberFormat(undefined, {
+    style: 'currency',
+    currency: 'USD',
+    currencyDisplay: 'narrowSymbol',
+  }).format(value);
 const jpy = (value: number) =>
   new Intl.NumberFormat(undefined, { style: 'currency', currency: 'JPY' }).format(value);
 const exactUsd = (whole: bigint, fraction: bigint) => {
   const formatter = new Intl.NumberFormat(undefined, {
     style: 'currency',
     currency: 'USD',
+    currencyDisplay: 'narrowSymbol',
   });
   const resolved = formatter.resolvedOptions();
   const localizedFraction = new Intl.NumberFormat(resolved.locale, {
